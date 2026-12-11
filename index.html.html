@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3a0a1a">
+<title>FilkomGo — Prototipe Sistem Logistik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--m1:#3a0a1a;--m2:#6b1230;--m3:#a81d47;--am:#ffc247;--ink:#1c1419;--mut:#76686f;--bg:#f8f0f2;--line:#ecdde2;--ease:cubic-bezier(.2,.8,.2,1);--dp:'Bricolage Grotesque','Plus Jakarta Sans',sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--m1)}
+body{font-family:'Plus Jakarta Sans',-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit}
+.hide{display:none!important}
+h1,h2,h3,.big,.k b{font-family:var(--dp)}
+/* tombol glass */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;text-decoration:none;border-radius:14px;padding:12px 20px;font-weight:700;color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.03) 55%),var(--m2);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(0,0,0,.22),0 10px 22px -8px rgba(107,18,48,.6);backdrop-filter:blur(10px) saturate(160%);transition:transform .25s var(--ease),filter .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}.btn:active{transform:scale(.97)}
+.btn.g{color:var(--m2);background:rgba(255,255,255,.65);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(107,18,48,.16)}
+.btn.sm{padding:7px 13px;font-size:13px;border-radius:11px}.btn.w{width:100%}.btn:disabled{opacity:.4;pointer-events:none}
+.inp{width:100%;border:1.5px solid #d9d0d5;background:#fff;color:var(--ink);-webkit-text-fill-color:var(--ink);border-radius:13px;padding:12px 14px;outline:0;transition:.2s}
+.inp::placeholder{color:#a79aa1;-webkit-text-fill-color:#a79aa1}
+.inp:focus{border-color:var(--m3);box-shadow:0 0 0 4px rgba(168,29,71,.16)}
+.inp.bad{border-color:#e5234a;box-shadow:0 0 0 4px rgba(229,35,74,.14);animation:shk .4s}
+@keyframes shk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+textarea.inp{min-height:80px;resize:vertical}
+.f{margin-bottom:14px}.f label{display:block;font-weight:600;font-size:13px;margin-bottom:6px}
+.er{color:#d1213f;font-size:12.5px;margin-top:5px}
+.al{border-radius:12px;padding:11px 14px;font-size:14px;margin-bottom:14px;border-left:4px solid;animation:up .35s var(--ease)}
+.al.err{background:#fde1e6;color:#8f1230;border-color:#d1213f}.al.warn{background:#fff0d6;color:#7a4700;border-color:#e69a00}.al.ok{background:#dcf3e4;color:#14532d;border-color:#1a7440}.al.info{background:#f4e3e9;color:#6b1230;border-color:#a81d47}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+/* login */
+#lg{min-height:100svh;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:48px;padding:40px 6vw;color:#fff;position:relative;overflow:hidden;background:var(--m1);transition:.6s var(--ease)}
+#lg.out{opacity:0;transform:scale(1.06);filter:blur(14px)}
+#scene,#bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pan{transform-box:fill-box;transform-origin:center;animation:pn 40s ease-in-out infinite alternate}@keyframes pn{to{transform:scale(1.14) translate(-24px,-12px)}}
+.shade{position:absolute;inset:0;background:radial-gradient(900px 600px at 80% 50%,rgba(58,10,26,.2),rgba(58,10,26,.85)),linear-gradient(90deg,rgba(58,10,26,.88),rgba(58,10,26,.25))}
+.hero,.gc{position:relative;z-index:1}
+.logo{display:flex;align-items:center;gap:11px;font-family:var(--dp);font-weight:800;font-size:24px;letter-spacing:-.02em}
+.logo b{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;background:var(--am);color:var(--m1)}
+.logo b svg{width:48px;height:45px}
+.hero h2{font-size:clamp(34px,5vw,64px);line-height:1;letter-spacing:-.04em;margin:34px 0 16px;max-width:560px;font-weight:800;animation:up .9s var(--ease) both}
+.hero p{color:rgba(255,255,255,.78);max-width:420px}
+.gc{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(28px) saturate(170%);border-radius:28px;padding:28px;box-shadow:0 30px 80px -20px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.4);max-width:460px;width:100%;justify-self:center;animation:up .8s .15s var(--ease) both}
+.gc label{color:#fff}.gc .er{color:#ffc2cf}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:rgba(0,0,0,.22);border-radius:14px;padding:4px;margin-bottom:20px}
+.tabs button{border:0;background:none;color:rgba(255,255,255,.75);padding:10px;border-radius:11px;font-weight:700;cursor:pointer;transition:.3s var(--ease)}
+.tabs button.on{background:rgba(255,255,255,.92);color:var(--m2)}
+.pw{position:relative}.pw .inp{padding-right:90px}
+.pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--m2);font-weight:700;font-size:12px;cursor:pointer;padding:6px}
+.dm{margin-top:18px;font-size:12px;color:rgba(255,255,255,.75)}
+.cp{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.cp button{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:5px 12px;font-size:12px;cursor:pointer;transition:.2s}.cp button:hover{background:rgba(255,255,255,.25)}
+.or{display:flex;align-items:center;gap:10px;margin:14px 0;font-size:12px;color:rgba(255,255,255,.7)}.or:before,.or:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.28)}
+.rh{font-size:12.5px;color:rgba(255,255,255,.8);margin:-4px 0 14px}
+.sp{width:16px;height:16px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:rt .7s linear infinite}@keyframes rt{to{transform:rotate(1turn)}}
+/* app */
+#app{display:grid;grid-template-columns:240px 1fr;min-height:100svh;background:radial-gradient(900px 420px at 100% -8%,rgba(168,29,71,.09),transparent 70%),var(--bg)}
+#app.in{animation:pop .7s var(--ease)}@keyframes pop{from{opacity:0;transform:scale(.97);filter:blur(10px)}}
+.sb{position:sticky;top:0;height:100svh;padding:22px 14px;background:var(--m1);color:#fff;display:flex;flex-direction:column;gap:4px}
+.sb .logo{padding:0 8px 24px;font-size:21px}
+.nv{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:0;background:none;color:rgba(255,255,255,.65);font-weight:600;cursor:pointer;transition:.25s var(--ease);text-align:left}
+.nv:hover{background:rgba(255,255,255,.08);color:#fff}.nv.on{background:var(--am);color:var(--m1)}
+.me{margin-top:auto;padding:12px;border-radius:14px;background:rgba(255,255,255,.08);font-size:13px}.me small{display:block;opacity:.7}
+main{padding:26px clamp(16px,3vw,44px) 40px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.top h1{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.035em;font-weight:800}
+.av{display:flex;align-items:center;gap:10px}.av i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff;background:var(--m3)}
+#v.sw{animation:sw .45s var(--ease)}@keyframes sw{from{opacity:0;transform:translateY(14px);filter:blur(6px)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px}
+.card h3{font-size:19px;letter-spacing:-.02em;margin-bottom:12px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.hd h3{margin:0}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line);border-radius:18px;margin-bottom:18px}
+.k{padding:18px 20px;border-left:1px solid var(--line)}.k:first-child{border:0}.k small{color:var(--mut);font-weight:600}.k b{display:block;font-size:38px;letter-spacing:-.04em;line-height:1.15}
+.k.err b{color:#d1213f}.k.ok b{color:#1a7440}
+.g2{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:start}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{border:0;border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600;background:#f2e1e7;color:var(--m2);cursor:pointer}.chip.on{background:var(--m2);color:#fff}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}th{text-align:left;color:var(--mut);font-size:12.5px;font-weight:600;padding:8px 10px}td{padding:12px 10px;border-top:1px solid var(--line)}
+.bd{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.gy{background:#ece7e9;color:#5d4f55}.in{background:#efe2f1;color:#6b2a7a}.wn{background:#fff0d6;color:#9a5b00}.ok{background:#dcf3e4;color:#1a7440}.err{background:#fde1e6;color:#b81c3a}
+.bars{display:flex;align-items:flex-end;gap:12px;height:190px;padding-top:10px}.bar{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:12px;color:var(--mut)}
+.bar i{width:100%;border-radius:10px 10px 4px 4px;background:var(--m2);transform-origin:bottom;animation:gr .9s var(--ease) both}.bar b{color:var(--ink);font-size:12px}@keyframes gr{from{transform:scaleY(0)}}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.seg label{margin:0!important;cursor:pointer}.seg input{display:none}
+.seg span{display:block;text-align:center;padding:10px 6px;border-radius:13px;border:1.5px solid #d9d0d5;font-size:13px;transition:.2s}.seg b{display:block}
+.seg input:checked+span{border-color:var(--m2);background:#f8e9ee;color:var(--m2)}
+.gc .seg span{border-color:rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.08)}.gc .seg input:checked+span{background:#fff;color:var(--m2)}
+.sum{position:sticky;top:20px;background:var(--m2);color:#fff;border:0}.sum .big{font-size:40px;font-weight:800;letter-spacing:-.04em}.sum p{opacity:.85;font-size:14px}
+.stp{display:flex;gap:14px;align-items:center;padding:14px;border-radius:16px;background:#fff;border:1px solid var(--line);margin-bottom:10px;cursor:pointer;transition:.25s var(--ease)}.stp:hover{transform:translateY(-3px);border-color:var(--m3)}
+.stp>i{width:36px;height:36px;border-radius:12px;flex:none;display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff;background:var(--m2)}.stp div{flex:1;min-width:0}.stp small{color:var(--mut);display:block}
+.map{background:#fff;border:1px solid var(--line);border-radius:18px;margin-bottom:16px;overflow:hidden}
+.tl{list-style:none;padding:0;margin:18px 0 0}.tl li{display:flex;gap:14px;position:relative;padding-bottom:22px}.tl li:last-child{padding-bottom:0}
+.tl li:before{content:"";position:absolute;left:9px;top:22px;bottom:0;width:2px;background:var(--line)}.tl li:last-child:before{display:none}
+.tl i{width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--line);flex:none;z-index:1}
+.tl .d i{background:var(--m2);border-color:var(--m2)}.tl .d:before{background:var(--m2)}.tl .c i{border-color:var(--m3);box-shadow:0 0 0 6px rgba(168,29,71,.18);animation:pl 1.6s infinite}@keyframes pl{50%{box-shadow:0 0 0 10px rgba(168,29,71,0)}}
+.tl small{display:block;color:var(--mut)}
+.cr{display:flex;align-items:center;gap:14px;padding:14px;border-radius:16px;background:#f8e9ee;margin-bottom:16px}.cr i{width:46px;height:46px;border-radius:50%;background:var(--m2);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:18px}.cr div{flex:1}.cr small{color:var(--mut);display:block}
+.sh{position:fixed;inset:0;z-index:50;background:rgba(30,10,18,.45);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px;animation:fd .25s}@keyframes fd{from{opacity:0}}
+.pn{background:#fff;border-radius:24px;padding:24px;width:100%;max-width:480px;max-height:92svh;overflow:auto;animation:sl .45s var(--ease)}@keyframes sl{from{transform:translateY(40px) scale(.97);opacity:0}}
+dl{display:grid;grid-template-columns:110px 1fr;gap:8px 12px;margin:12px 0 16px;font-size:14px}dt{color:var(--mut)}dd{margin:0;font-weight:600}
+.pv{width:100%;max-height:170px;object-fit:cover;border-radius:14px;margin-bottom:12px}
+#cm{position:fixed;inset:0;z-index:70;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#cm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fr{position:relative;width:min(78vw,340px);height:200px;border:3px solid var(--am);border-radius:20px;box-shadow:0 0 0 100vmax rgba(0,0,0,.55)}.fr:after{content:"";position:absolute;left:8px;right:8px;height:3px;background:#ff3b6b;box-shadow:0 0 12px #ff3b6b;animation:sn 1.6s ease-in-out infinite alternate}@keyframes sn{from{top:8px}to{top:calc(100% - 11px)}}
+#cm p,#cm button{position:relative;z-index:2}#cm p{color:#fff;margin-top:22px;text-align:center;padding:0 20px}
+#ts{position:fixed;left:50%;bottom:90px;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:rgba(28,20,25,.9);backdrop-filter:blur(14px);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;transition:.4s var(--ease);z-index:99;max-width:90vw;text-align:center}
+#ts.on{opacity:1;transform:translate(-50%,0)}#ts.err{background:rgba(180,20,50,.94)}
+@media(max-width:820px){
+#lg{grid-template-columns:1fr;gap:22px;padding:28px 16px 40px}.hero{text-align:center}.hero .logo{justify-content:center}.hero h2{margin:14px auto 0;font-size:32px}.hero p{display:none}
+.gc{padding:18px;border-radius:22px;max-width:380px;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2);box-shadow:0 20px 50px -20px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.3)}
+.gc .inp{padding:10px 12px}.gc .btn{padding:10px 16px}.tabs{margin-bottom:14px}.tabs button{padding:8px}.gc .f{margin-bottom:10px}.gc .or{margin:10px 0}.gc .dm{margin-top:12px}
+#app{grid-template-columns:1fr}
+.sb{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;flex-direction:row;padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:20;border-radius:22px 22px 0 0;background:rgba(58,10,26,.92);backdrop-filter:blur(20px)}
+.sb .logo,.sb .me{display:none}.nv{flex:1;flex-direction:column;gap:2px;font-size:11px;padding:8px 4px;text-align:center}
+main{padding-bottom:110px}.kp{grid-template-columns:1fr 1fr}.k:nth-child(3){border-left:0}.k:nth-child(n+3){border-top:1px solid var(--line)}.g2{grid-template-columns:1fr}.sum{position:static}#ts{bottom:100px}
+.sh{align-items:flex-end;padding:0}.pn{border-radius:24px 24px 0 0}.av span{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<section id="lg">
+  <svg id="scene" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"></svg>
+  <div class="shade"></div>
+  <div class="hero">
+    <div class="logo"><b><svg viewBox="0 -10 58 54" aria-hidden="true"><g fill="currentColor"><circle fill-opacity=".95" cx="14" cy="29.5" r="2.6"/><circle fill-opacity=".7" cx="9" cy="28.5" r="3.4"/><circle fill-opacity=".5" cx="4.8" cy="27" r="4.2"/><circle fill-opacity=".4" cx="8.5" cy="22.5" r="2.6"/><circle fill-opacity=".35" cx="6.5" cy="35" r="2.4"/><rect x="14.5" y="3.5" width="14" height="12.5" rx="2"/><rect x="14.5" y="8" width="14" height="2.2" fill="#ffc247"/><path d="M16 33C15 23 20 17 28 17h6l1 13H20z"/><rect x="34" y="28" width="10" height="4" rx="2"/><path d="M42 30c0-8 1-13 2-16l4 .8c-.8 3-1.3 8-1 15z"/><rect x="25" y="13.4" width="13" height="3.8" rx="1.9"/><circle cx="37.5" cy="-3" r="3.8"/><path d="M38.6-3.8h3.4" fill="none" stroke="#ffc247" stroke-width="1.6" stroke-linecap="round"/><path d="M31 13l4-11" fill="none" stroke="currentColor" stroke-width="5.4" stroke-linecap="round"/><path d="M35.5 3L44 12.6M31.5 13l6.5 4.5 2 9.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 13h6.5M47 15l3 18M15.5 31H12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="24" cy="33" r="5.2"/><circle cx="50" cy="33" r="5.2"/><circle cx="24" cy="33" r="1.7" fill="#ffc247"/><circle cx="50" cy="33" r="1.7" fill="#ffc247"/><circle cx="48.8" cy="17.5" r="1.6" fill="#ffc247"/></g></svg></b>FilkomGo</div>
+    <h2>Pantau lebih jelas, kirim lebih tenang.</h2>
+  </div>
+  <div class="gc">
+    <div class="tabs"><button id="t1" class="on" onclick="tab(1)">Masuk</button><button id="t2" onclick="tab(2)">Daftar</button></div>
+    <div id="al"></div>
+    <form id="lf" novalidate onsubmit="login(event)">
+      <div class="f"><label for="em">Email</label><input class="inp" id="em" type="email" autocomplete="username" placeholder="nama@filkomgo.id"><p class="er" id="em-e"></p></div>
+      <div class="f"><label for="pw">Kata sandi</label><div class="pw"><input class="inp" id="pw" type="password" autocomplete="current-password" placeholder="Kata sandi Anda"><button type="button" onclick="tg('pw',this)">Tampilkan</button></div><p class="er" id="pw-e"></p></div>
+      <button class="btn w" id="lb" type="submit">Masuk</button>
+      <div class="or">atau</div>
+      <button class="btn g w" type="button" onclick="gl()">Lanjutkan dengan Google</button>
+      <div class="dm">Akun demo<div class="cp" id="d1"></div></div>
+    </form>
+    <form id="rf" class="hide" novalidate onsubmit="reg(event)">
+      <div class="f"><label>Daftar sebagai</label><div class="seg" onchange="rl()">
+        <label><input type="radio" name="rl" value="customer" checked><span><b>Customer</b></span></label>
+        <label><input type="radio" name="rl" value="courier"><span><b>Kurir</b></span></label>
+        <label><input type="radio" name="rl" value="manager"><span><b>Manajer</b></span></label></div></div>
+      <p class="rh" id="rhint"></p>
+      <div class="f"><label for="re">Email</label><input class="inp" id="re" type="email" placeholder="nama@email.com"><p class="er" id="re-e"></p></div>
+      <div class="f"><label for="rw">Kata sandi</label><div class="pw"><input class="inp" id="rw" type="password" autocomplete="new-password" placeholder="Min. 8 karakter, huruf + angka + simbol"><button type="button" onclick="tg('rw',this)">Tampilkan</button></div><p class="er" id="rw-e"></p></div>
+      <div class="f" id="rhw"><label for="rh">Nomor HP kurir</label><input class="inp" id="rh" inputmode="tel" placeholder="081234567890"><p class="er" id="rh-e"></p></div>
+      <div class="f" id="rcw"><label for="rc" id="rcl">Kode verifikasi</label><input class="inp" id="rc" placeholder="Masukkan kode dari admin" autocomplete="off"><p class="er" id="rc-e"></p></div>
+      <button class="btn w" type="submit">Daftar</button>
+      <div class="or">atau</div>
+      <button class="btn g w" type="button" onclick="reg(null,1)">Daftar dengan Google</button>
+      <div class="dm">Kode demo: Manajer <b>FG-MGR-2026</b> · Kurir <b>FG-KRR-2026</b></div>
+    </form>
+  </div>
+</section>
+
+<div id="app" class="hide">
+  <aside class="sb"><div class="logo"><b><svg viewBox="0 -10 58 54" aria-hidden="true"><g fill="currentColor"><circle fill-opacity=".95" cx="14" cy="29.5" r="2.6"/><circle fill-opacity=".7" cx="9" cy="28.5" r="3.4"/><circle fill-opacity=".5" cx="4.8" cy="27" r="4.2"/><circle fill-opacity=".4" cx="8.5" cy="22.5" r="2.6"/><circle fill-opacity=".35" cx="6.5" cy="35" r="2.4"/><rect x="14.5" y="3.5" width="14" height="12.5" rx="2"/><rect x="14.5" y="8" width="14" height="2.2" fill="#ffc247"/><path d="M16 33C15 23 20 17 28 17h6l1 13H20z"/><rect x="34" y="28" width="10" height="4" rx="2"/><path d="M42 30c0-8 1-13 2-16l4 .8c-.8 3-1.3 8-1 15z"/><rect x="25" y="13.4" width="13" height="3.8" rx="1.9"/><circle cx="37.5" cy="-3" r="3.8"/><path d="M38.6-3.8h3.4" fill="none" stroke="#ffc247" stroke-width="1.6" stroke-linecap="round"/><path d="M31 13l4-11" fill="none" stroke="currentColor" stroke-width="5.4" stroke-linecap="round"/><path d="M35.5 3L44 12.6M31.5 13l6.5 4.5 2 9.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 13h6.5M47 15l3 18M15.5 31H12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="24" cy="33" r="5.2"/><circle cx="50" cy="33" r="5.2"/><circle cx="24" cy="33" r="1.7" fill="#ffc247"/><circle cx="50" cy="33" r="1.7" fill="#ffc247"/><circle cx="48.8" cy="17.5" r="1.6" fill="#ffc247"/></g></svg></b>FilkomGo</div><div id="nv" style="display:contents"></div>
+    <div class="me"><b id="mn"></b><small id="mr"></small></div></aside>
+  <main>
+    <div class="top"><h1 id="tt"></h1><div class="av"><span id="an"></span><i id="ai"></i><button class="btn g sm" onclick="logout()">Keluar</button></div></div>
+    <div id="v"></div>
+  </main>
+</div>
+<div class="sh hide" id="sh" onclick="if(event.target===this)closeSh()"><div class="pn" id="pn"></div></div>
+<div id="cm" class="hide"><video id="cv" playsinline muted></video><div class="fr"></div><p>Arahkan kamera ke barcode resi paket</p><button class="btn g" style="margin-top:18px" onclick="stopCam()">Tutup kamera</button></div>
+<div id="ts"></div>
+
+<script>
+const BG_VIDEO=''; // opsional: isi 'kurir.mp4' (taruh di folder yang sama) untuk latar video di login
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rp=n=>'Rp'+n.toLocaleString('id-ID');
+const hm=()=>new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}).replace(':','.');
+const IC={dash:'<path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"/>',rep:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a4 4 0 0 0 0-8H8a4 4 0 0 1 0-8h8"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',scan:'<path d="M4 8V5a1 1 0 0 1 1-1h3M20 8V5a1 1 0 0 0-1-1h-3M4 16v3a1 1 0 0 0 1 1h3M20 16v3a1 1 0 0 1-1 1h-3M4 12h16"/>',order:'<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>',track:'<path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2"/>'};
+const ic=n=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
+
+/* ---------- DATA ---------- */
+const DEMO_U={
+ 'manajer@filkomgo.id':{pw:'Manajer#123',name:'Rendra Wijaya',role:'manager',t:'Manajer Operasional'},
+ 'kurir@filkomgo.id':{pw:'Kurir#123',name:'Bagas Pratama',role:'courier',t:'Kurir',hp:'0812-5555-0101'},
+ 'customer@filkomgo.id':{pw:'Customer#123',name:'Nadia Safitri',role:'customer',t:'Customer'}};
+let REG={};try{REG=JSON.parse(localStorage.getItem('fg_users')||'{}')}catch(e){}
+const saveReg=()=>{try{localStorage.setItem('fg_users',JSON.stringify(REG))}catch(e){}};
+const U=()=>({...DEMO_U,...REG});
+const CODE={manager:'FG-MGR-2026',courier:'FG-KRR-2026'},ROLE_T={manager:'Manajer Operasional',courier:'Kurir',customer:'Customer'};
+const CP={'Salsa Dewi':'0813-5555-0202','Rafi Hakim':'0857-5555-0303'};
+const phOf=n=>(Object.values(U()).find(u=>u.name===n)||{}).hp||CP[n]||'—';
+const STEPS=['Pesanan dibuat','Paket dijemput','Dalam perjalanan','Terkirim'];
+const S=[
+ {id:'NK0612001',to:'Dewi Anjani',addr:'Jl. Ijen No. 12, Klojen, Malang',ph:'0812-3456-7890',note:'Titip ke satpam jika tidak ada orang.',svc:'Express',w:2,step:2,late:false,c:'Bagas Pratama',eta:'Hari ini',t:['06.40','08.15','09.30'],own:'customer@filkomgo.id'},
+ {id:'NK0612002',to:'Budi Santoso',addr:'Jl. Soekarno-Hatta 45, Ruko Mitra C, Lowokwaru, Malang',ph:'0857-1122-3344',note:'Hubungi 10 menit sebelum tiba.',svc:'Reguler',w:5,step:2,late:false,c:'Bagas Pratama',eta:'Hari ini',t:['05.50','08.20','09.40']},
+ {id:'NK0612003',to:'Sinta Maharani',addr:'Jl. Kawi No. 8, Klojen, Malang',ph:'0813-9087-6655',note:'Barang pecah belah, jangan ditumpuk.',svc:'Express',w:3,step:2,late:true,c:'Bagas Pratama',eta:'Terlewat 2 jam',t:['05.10','07.45','08.50']},
+ {id:'NK0612004',to:'Rizky Pratama',addr:'Jl. Veteran No. 101, Lowokwaru, Malang',ph:'0821-4455-9900',note:'Tidak ada catatan khusus.',svc:'Reguler',w:1,step:2,late:false,c:'Bagas Pratama',eta:'Hari ini',t:['06.00','08.30','10.05']},
+ {id:'NK0612005',to:'Tania Lestari',addr:'Jl. Dieng No. 77, Sukun, Malang',ph:'0812-7788-1200',note:'-',svc:'Same Day',w:1,step:3,late:false,c:'Salsa Dewi',eta:'Selesai',t:['04.30','06.00','07.10','08.42'],own:'customer@filkomgo.id'},
+ {id:'NK0612006',to:'Hendra Gunawan',addr:'Jl. Bunga Merak No. 3, Malang',ph:'0856-3300-1212',note:'Rumah pagar hijau.',svc:'Reguler',w:4,step:1,late:false,c:'Salsa Dewi',eta:'Besok',t:['09.12','10.00']},
+ {id:'NK0612007',to:'Maya Putri',addr:'Jl. Tlogomas No. 21, Lowokwaru, Malang',ph:'0822-6677-1010',note:'Telepon saat sampai.',svc:'Reguler',w:2,step:0,late:false,c:'Belum ada kurir',eta:'3–4 hari',t:['07.20']}];
+const R={Reguler:[9000,3,'3–4 hari'],Express:[15000,1,'1–2 hari'],'Same Day':[28000,0,'Hari ini']};
+const Z={Malang:0,Surabaya:4000,Jakarta:12000,Padang:22000};
+const NAV={manager:[['dash','dash','Pantauan'],['rep','rep','Laporan']],courier:[['route','route','Rute'],['list','list','Paket'],['scan','scan','Pindai']],customer:[['order','order','Kirim Paket'],['track','track','Lacak']]};
+const TT={dash:'Pantauan Operasional',rep:'Laporan Kinerja',route:'Rute Hari Ini',list:'Daftar Paket',scan:'Tambah Paket',order:'Kirim Paket',track:'Lacak Paket'};
+let me,page,flt='Semua',cur,opn,sc,ph,tries=0,lock=0;
+const st=s=>s.late&&s.step<3?['Terlambat','err']:[STEPS[s.step],['gy','in','wn','ok'][s.step]];
+const bdg=s=>{const[a,b]=st(s);return `<span class="bd ${b}">${a}</span>`};
+function toast(m,t){const e=$('#ts');e.textContent=m;e.className='on '+(t||'');clearTimeout(e._t);e._t=setTimeout(()=>e.className='',2800)}
+
+/* ---------- LATAR LOGIN (tampak atas kota, kurir bergerak) ---------- */
+(function(){let sd=11;const r=()=>(sd=sd*16807%2147483647)/2147483647;let b='';
+ for(let c=0;c<9;c++)for(let y=0;y<7;y++){b+=`<rect x="${c*150+14}" y="${y*130+14}" width="122" height="102" rx="8" fill="#fff" opacity="${(.03+r()*.07).toFixed(3)}"/>`;if(r()>.6)b+=`<rect x="${c*150+34}" y="${y*130+34}" width="${40+r()*40|0}" height="${30+r()*30|0}" rx="4" fill="#ffc247" opacity=".12"/>`}
+ const bike=(p,d,l)=>`<path d="${p}" fill="none" stroke="#ffc247" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 14" opacity=".85"><animate attributeName="stroke-dashoffset" from="0" to="-150" dur="6s" repeatCount="indefinite"/></path><g><circle r="22" fill="#ffc247" opacity=".25"><animate attributeName="r" values="14;30;14" dur="2s" repeatCount="indefinite"/></circle><circle r="9" fill="#ffc247" stroke="#fff" stroke-width="3"/><animateMotion dur="${d}s" repeatCount="indefinite" path="${p}" begin="${l}s"/></g>`;
+ const pins=[[450,260],[750,520],[900,390],[600,650]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="#fff"><animate attributeName="opacity" values="1;.25;1" dur="2.4s" repeatCount="indefinite"/></circle>`).join('');
+ $('#scene').innerHTML=`<g class="pan">${b}${pins}${bike('M0 390H450V260H750V520H1200',18,0)}${bike('M1200 130H900V390H600V650H0',22,-6)}</g>`;
+ if(BG_VIDEO){const v=document.createElement('video');v.id='bgv';v.src=BG_VIDEO;v.autoplay=v.muted=v.loop=v.playsInline=true;$('#lg').insertBefore(v,$('.shade'))}})();
+
+/* ---------- LOGIN & DAFTAR ---------- */
+$('#d1').innerHTML=[['Manajer','manajer@filkomgo.id','Manajer#123'],['Kurir','kurir@filkomgo.id','Kurir#123'],['Customer','customer@filkomgo.id','Customer#123']].map(d=>`<button type="button" onclick="fill('${d[1]}','${d[2]}')">${d[0]}</button>`).join('');
+const EMRX=/^[^\s@]+@[^\s@]+\.[^\s@]+$/,PWRX=/^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
+const fill=(e,p)=>{$('#em').value=e;$('#pw').value=p;mk({},['em','pw']);$('#al').innerHTML=''};
+function tg(id,b){const p=$('#'+id),s=p.type==='password';p.type=s?'text':'password';b.textContent=s?'Sembunyikan':'Tampilkan'}
+function mk(E,ids){ids.forEach(k=>{$('#'+k).classList.toggle('bad',k in E);$('#'+k+'-e').textContent=(E[k]||'').trim()})}
+function al(t,m){$('#al').innerHTML=`<div class="al ${t}">${m}</div>`}
+function tab(n){$('#t1').classList.toggle('on',n===1);$('#t2').classList.toggle('on',n===2);$('#lf').classList.toggle('hide',n!==1);$('#rf').classList.toggle('hide',n!==2);$('#al').innerHTML='';if(n===2)rl()}
+function rl(){const r=$('input[name=rl]:checked').value;
+ $('#rhw').classList.toggle('hide',r!=='courier');$('#rcw').classList.toggle('hide',r==='customer');
+ $('#rhint').textContent={customer:'Siapa saja bisa mendaftar sebagai customer.',manager:'Khusus staf FilkomGo: wajib email @filkomgo.id dan kode otorisasi dari admin pusat.',courier:'Khusus kurir FilkomGo: wajib kode registrasi dari kantor cabang dan nomor HP aktif.'}[r];
+ $('#rcl').textContent=r==='manager'?'Kode otorisasi manajer':'Kode registrasi kurir'}
+function ok(u,em,msg){al('ok',msg);$('#lb').disabled=true;setTimeout(()=>{me={...u,email:em};enter()},850)}
+function login(e){
+ e.preventDefault();if(lock)return;
+ const em=$('#em').value.trim().toLowerCase(),pw=$('#pw').value,E={};
+ if(!em)E.em='Email wajib diisi.';else if(!EMRX.test(em))E.em='Format email tidak valid. Contoh: nama@filkomgo.id';
+ if(!pw)E.pw='Kata sandi wajib diisi.';
+ mk(E,['em','pw']);
+ if(Object.keys(E).length)return al('warn',!em&&!pw?'Email dan kata sandi belum diisi.':'Periksa kembali kolom yang ditandai merah.');
+ const u=U()[em];
+ if(!u){mk({em:' '},['em','pw']);return al('err','Akun belum terdaftar. Periksa email Anda atau buat akun di tab Daftar.')}
+ if(u.google)return al('info','Akun ini terdaftar lewat Google. Gunakan tombol Lanjutkan dengan Google.');
+ if(u.pw!==pw){tries++;mk({pw:' '},['em','pw']);if(tries>=3)return startLock();return al('err',`Kata sandi salah. Sisa percobaan: <b>${3-tries}</b>.`)}
+ tries=0;mk({},['em','pw']);ok(u,em,`Berhasil masuk sebagai <b>${esc(u.name)}</b>.`)}
+function startLock(){lock=30;$('#lb').disabled=true;const f=()=>al('err',`Terlalu banyak percobaan. Akun dikunci sementara, coba lagi dalam <b>${lock}</b> detik.`);f();const t=setInterval(()=>{lock--;if(lock<=0){clearInterval(t);tries=0;$('#lb').disabled=false;$('#al').innerHTML='';return}f()},1000)}
+function gl(){const g=Object.entries(REG).filter(([k,v])=>v.google).pop();
+ if(!g)return al('warn','Belum ada akun Google yang terdaftar. Buka tab Daftar untuk membuat akun.');
+ ok(g[1],g[0],`Berhasil masuk sebagai <b>${esc(g[1].name)}</b>.`)}
+function reg(e,g){
+ if(e)e.preventDefault();
+ const r=$('input[name=rl]:checked').value,E={},cd=$('#rc').value.trim().toUpperCase(),hp=$('#rh').value.replace(/[\s-]/g,'');
+ let em=$('#re').value.trim().toLowerCase(),pw=$('#rw').value;
+ if(g){if(r==='manager')return al('err','Peran Manajer tidak bisa didaftarkan lewat akun Google pribadi. Gunakan email perusahaan @filkomgo.id.')}
+ else{
+  if(!em)E.re='Email wajib diisi.';else if(!EMRX.test(em))E.re='Format email tidak valid. Contoh: nama@email.com';
+  else if(r==='manager'&&!em.endsWith('@filkomgo.id'))E.re='Manajer wajib memakai email perusahaan @filkomgo.id.';
+  else if(U()[em])E.re='Email ini sudah terdaftar. Silakan masuk.';
+  if(!pw)E.rw='Kata sandi wajib diisi.';else if(!PWRX.test(pw))E.rw='Minimal 8 karakter dengan kombinasi huruf, angka, dan simbol.'}
+ if(r==='courier'&&!/^08\d{8,11}$/.test(hp))E.rh=hp?'Format HP tidak valid. Contoh: 081234567890':'Nomor HP kurir wajib diisi.';
+ if(r!=='customer'){if(!cd)E.rc='Kode verifikasi wajib diisi untuk peran ini.';else if(cd!==CODE[r])E.rc='Kode tidak valid. Hubungi admin FilkomGo untuk kode resmi.'}
+ mk(E,['re','rw','rh','rc']);
+ if(Object.keys(E).length)return al('warn',E.rc?'Verifikasi peran gagal. Pendaftaran belum bisa diproses.':'Pendaftaran belum bisa diproses. Periksa kolom yang ditandai merah.');
+ let nm;
+ if(g){const x=Math.random().toString(36).slice(2,6);em='pengguna.'+x+'@gmail.com';nm='Pengguna '+x.toUpperCase()}
+ else nm=em.split('@')[0].split(/[._-]/).filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');
+ REG[em]={pw:g?null:pw,name:nm,role:r,t:ROLE_T[r],hp:hp,google:!!g};saveReg();
+ if(g)return ok(REG[em],em,`Akun Google terhubung sebagai <b>${esc(nm)}</b> (${ROLE_T[r]}).`);
+ $('#rf').reset();tab(1);$('#em').value=em;al('ok',`Akun <b>${esc(nm)}</b> berhasil dibuat sebagai ${ROLE_T[r]}. Silakan masuk.`)}
+
+/* ---------- SHELL ---------- */
+function enter(){
+ $('#lg').classList.add('out');
+ setTimeout(()=>{$('#lg').classList.add('hide');const a=$('#app');a.classList.remove('hide');a.classList.add('in');
+  $('#mn').textContent=me.name;$('#mr').textContent=me.t;$('#an').textContent=me.name;$('#ai').textContent=me.name[0];
+  $('#nv').innerHTML=NAV[me.role].map(n=>`<button class="nv" data-p="${n[0]}" onclick="go('${n[0]}')">${ic(n[1])}<span>${n[2]}</span></button>`).join('');
+  go(NAV[me.role][0][0]);window.scrollTo(0,0)},550)}
+function logout(){
+ me=null;opn=null;closeSh();stopCam();$('#app').classList.add('hide');$('#app').classList.remove('in');
+ const l=$('#lg');l.classList.remove('hide');void l.offsetWidth;l.classList.remove('out');
+ $('#lb').disabled=!!lock;$('#pw').value='';tab(1);mk({},['em','pw']);al('info','Anda sudah keluar dengan aman.')}
+function go(p){
+ if(!NAV[me.role].some(n=>n[0]===p))return toast('Akses ditolak: halaman ini bukan untuk peran Anda.','err');
+ page=p;$$('.nv').forEach(b=>b.classList.toggle('on',b.dataset.p===p));$('#tt').textContent=TT[p];
+ const v=$('#v');v.innerHTML=V[p]();v.classList.remove('sw');void v.offsetWidth;v.classList.add('sw');
+ if(p==='order')calc();if(p==='track')animMk()}
+
+/* ---------- MANAJER ---------- */
+const kp=(l,n,c)=>`<div class="k ${c||''}"><small>${l}</small><b>${n}</b></div>`;
+const V={};
+V.dash=()=>{
+ const c=f=>S.filter(f).length,late=c(s=>s.late&&s.step<3);
+ const F={'Semua':()=>1,'Terlambat':s=>s.late&&s.step<3,'Dalam perjalanan':s=>s.step===2,'Terkirim':s=>s.step===3};
+ const rows=S.filter(F[flt]).map(s=>`<tr><td><b>${s.id}</b></td><td>${esc(s.to)}</td><td>${esc(s.c)}</td><td>${bdg(s)}</td><td>${s.eta}</td><td>${s.late&&s.step<3?`<button class="btn sm" onclick="rr('${s.id}')">Alihkan rute</button>`:'—'}</td></tr>`).join('');
+ return (late?`<div class="al err"><b>${late} paket terlambat.</b> Alihkan rute agar pengiriman tidak makin tertunda.</div>`:'')+
+ `<div class="kp">${kp('Total paket',S.length)}${kp('Dalam perjalanan',c(s=>s.step===2))}${kp('Terlambat',late,'err')}${kp('Terkirim',c(s=>s.step===3),'ok')}</div>
+ <div class="card"><div class="hd"><h3>Pantauan pengiriman</h3><div class="chips">${Object.keys(F).map(f=>`<button class="chip ${flt===f?'on':''}" onclick="flt='${f}';go('dash')">${f}</button>`).join('')}</div></div>
+ <div class="tw"><table><thead><tr><th>Resi</th><th>Penerima</th><th>Kurir</th><th>Status</th><th>Estimasi</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="6" style="text-align:center;color:var(--mut)">Tidak ada paket pada filter ini.</td></tr>'}</tbody></table></div></div>`};
+function rr(id){const s=S.find(x=>x.id===id);s.late=false;s.c='Rafi Hakim';s.eta='Hari ini (rute baru)';toast(`Rute ${id} dialihkan ke Rafi Hakim.`);go('dash')}
+V.rep=()=>{
+ const d=[38,45,41,52,60,47,S.length+40],l=['Sen','Sel','Rab','Kam','Jum','Sab','Hari ini'],mx=Math.max(...d);
+ return `<div class="kp">${kp('Paket 7 hari',d.reduce((a,b)=>a+b))}${kp('Tepat waktu','94%','ok')}${kp('Rata-rata kirim','1,8 hari')}${kp('Kurir aktif',3)}</div>
+ <div class="g2"><div class="card"><h3>Paket terkirim per hari</h3><div class="bars">${d.map((v,i)=>`<div class="bar"><b>${v}</b><i style="height:${v/mx*82}%;animation-delay:${i*.07}s"></i><span>${l[i]}</span></div>`).join('')}</div></div>
+ <div class="card"><h3>Kinerja kurir</h3><div class="tw"><table style="min-width:0"><thead><tr><th>Kurir</th><th>Kirim</th><th>Tepat</th></tr></thead><tbody>${[['Bagas Pratama',48,'96%'],['Salsa Dewi',41,'92%'],['Rafi Hakim',39,'88%']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><b>${r[2]}</b></td></tr>`).join('')}</tbody></table></div>
+ <button class="btn w" style="margin-top:14px" onclick="toast('Laporan harian berhasil diunduh.')">Unduh laporan</button></div></div>`};
+
+/* ---------- KAMERA SCAN ---------- */
+let stream,tm;
+async function cam(cb){
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return toast('Kamera tidak tersedia. Buka lewat localhost/https atau pakai input manual.','err');
+ if(!('BarcodeDetector' in window))return toast('Browser belum mendukung pemindai barcode. Pakai Chrome/Edge terbaru, atau input manual.','err');
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}}})}catch(e){return toast('Izin kamera ditolak. Aktifkan izin kamera atau pakai input manual.','err')}
+ const v=$('#cv'),det=new BarcodeDetector();$('#cm').classList.remove('hide');v.srcObject=stream;await v.play();
+ const tick=async()=>{if(!stream)return;try{const r=await det.detect(v);if(r.length){const val=r[0].rawValue.trim().toUpperCase();stopCam();return cb(val)}}catch(e){}tm=setTimeout(tick,250)};tick()}
+function stopCam(){clearTimeout(tm);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('#cm').classList.add('hide')}
+
+/* ---------- KURIR ---------- */
+const mine=()=>S.filter(s=>s.c===me.name);
+V.route=()=>{
+ const r=mine().filter(s=>s.step===2),P=[[30,120],[110,40],[190,110],[270,45],[335,100],[300,150]];
+ if(!r.length)return `<div class="card" style="text-align:center"><h3>Belum ada paket di rute Anda</h3><p style="color:var(--mut);margin-bottom:14px">Tambahkan paket dengan memindai barcode atau mengetik nomor resi.</p><button class="btn" onclick="go('scan')">Tambah paket</button></div>`;
+ const pts=r.map((_,i)=>P[i%6]);
+ return `<div class="map"><svg viewBox="0 0 365 165" width="100%"><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#a81d47" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round"/>${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="14" fill="#6b1230"/><text x="${p[0]}" y="${p[1]+5}" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">${i+1}</text>`).join('')}</svg></div>
+ <p style="color:var(--mut);margin-bottom:12px">${r.length} paket diurutkan sesuai rute paling efisien. Ketuk paket untuk detail dan konfirmasi.</p>
+ ${r.map((s,i)=>`<div class="stp" onclick="openSh('${s.id}')"><i>${i+1}</i><div><b>${esc(s.to)}</b><small>${esc(s.addr)}</small></div>${bdg(s)}</div>`).join('')}`};
+V.list=()=>{
+ const m=mine(),on=m.filter(s=>s.step<3),dn=m.filter(s=>s.step===3);
+ const row=s=>`<div class="stp" onclick="openSh('${s.id}')"><i>${ic('list').replace('width="20" height="20"','width="18" height="18"')}</i><div><b>${s.id} · ${esc(s.to)}</b><small>${esc(s.addr)}</small></div>${bdg(s)}</div>`;
+ return `<div class="kp" style="grid-template-columns:repeat(3,1fr)">${kp('Perlu diantar',on.length)}${kp('Sudah terkirim',dn.length,'ok')}<div class="k" style="display:flex;align-items:center"><button class="btn w" onclick="go('scan')">Tambah paket</button></div></div>
+ <h3 style="margin:6px 0 10px;font-size:18px">Perlu diantar</h3>${on.map(row).join('')||'<div class="card" style="color:var(--mut)">Belum ada paket. Tambahkan lewat menu Pindai.</div>'}
+ ${dn.length?`<h3 style="margin:22px 0 10px;font-size:18px">Selesai</h3>${dn.map(row).join('')}`:''}`};
+V.scan=()=>`<div class="card" style="max-width:560px"><h3>Tambah paket ke daftar antar</h3><p style="color:var(--mut);margin-bottom:14px">Pindai barcode resi atau ketik nomor resi. Paket otomatis masuk ke Daftar Paket dan Rute.</p>
+ <button class="btn w" style="margin-bottom:12px" onclick="cam(addPkg)">Pindai dengan kamera</button>
+ <div class="f"><label>Atau ketik nomor resi</label><div style="display:flex;gap:8px"><input class="inp" id="q" placeholder="Contoh: NK0612007" onkeydown="if(event.key==='Enter')addPkg($('#q').value)"><button class="btn" onclick="addPkg($('#q').value)">Tambah</button></div><p class="er" id="q-e"></p></div>
+ <p style="font-size:12.5px;color:var(--mut)">Resi yang bisa dicoba: NK0612006, NK0612007.</p></div>`;
+function addPkg(v){
+ v=(v||'').trim().toUpperCase();const s=S.find(x=>x.id===v);let m='';
+ if(!v)m='Kode resi wajib diisi.';else if(!s)m=`Resi ${esc(v)} tidak ditemukan di sistem FilkomGo.`;
+ else if(s.step===3)m='Paket ini sudah terkirim.';else if(s.c===me.name&&s.step===2)m='Paket sudah ada di daftar Anda.';
+ else if(s.step===2)m=`Paket sedang dibawa kurir lain (${s.c}).`;
+ const q=$('#q');if(q){q.classList.toggle('bad',!!m);$('#q-e').textContent=m}
+ if(m)return toast(m,'err');
+ s.c=me.name;s.step=2;s.late=false;s.t[1]=s.t[1]||hm();s.t[2]=hm();s.eta='Hari ini';
+ toast(`Paket ${s.id} ditambahkan ke daftar dan rute.`);go('list')}
+function openSh(id){
+ const s=S.find(x=>x.id===id);opn=s;sc=ph=0;
+ $('#pn').innerHTML=`<div class="hd"><h3>${s.id} ${bdg(s)}</h3><button class="btn g sm" onclick="closeSh()">Tutup</button></div>
+ <dl><dt>Penerima</dt><dd>${esc(s.to)}</dd><dt>Alamat</dt><dd>${esc(s.addr)}</dd><dt>Kontak</dt><dd><a href="tel:${s.ph.replace(/-/g,'')}" style="color:var(--m2)">${s.ph}</a></dd><dt>Catatan khusus</dt><dd>${esc(s.note)}</dd><dt>Layanan</dt><dd>${s.svc} · ${s.w} kg</dd></dl>
+ <a class="btn g w" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.addr)}">Buka navigasi</a>
+ ${s.step===3?'<p style="margin-top:16px;color:var(--mut)">Paket ini sudah diterima.</p>':`<h3 style="margin:20px 0 10px">Konfirmasi penerimaan</h3>
+ <div class="f"><label>1. Pindai barcode paket</label><div style="display:flex;gap:8px"><input class="inp" id="rs" placeholder="Kode resi" style="flex:1"><button class="btn sm" onclick="chk($('#rs').value.trim().toUpperCase())">Cek</button><button class="btn g sm" onclick="cam(v=>{$('#rs').value=v;chk(v)})">Kamera</button></div></div>
+ <div id="sm"></div>
+ <div class="f"><label>2. Foto bukti penerimaan</label><img class="pv hide" id="pv" alt="Pratinjau foto"><input class="inp" type="file" accept="image/*" capture="environment" onchange="pic(this)"></div>
+ <button class="btn w" id="dv" disabled onclick="done()">Tandai terkirim</button>`}`;
+ $('#sh').classList.remove('hide')}
+function closeSh(){stopCam();$('#sh').classList.add('hide')}
+function chk(v){const m=$('#sm');
+ if(!v){sc=0;m.className='al warn';m.textContent='Isi kode resi atau pindai dengan kamera.';return upd()}
+ sc=v===opn.id?1:0;m.className='al '+(sc?'ok':'err');m.textContent=sc?'Barcode cocok dengan paket ini.':'Barcode tidak cocok. Periksa kembali kode resi paket.';upd()}
+function pic(i){const f=i.files[0],p=$('#pv');
+ if(!f){ph=0;p.classList.add('hide');return upd()}
+ if(!f.type.startsWith('image/')){toast('File harus berupa gambar.','err');i.value='';ph=0;p.classList.add('hide');return upd()}
+ p.src=URL.createObjectURL(f);p.classList.remove('hide');ph=1;upd()}
+function upd(){$('#dv').disabled=!(sc&&ph)}
+function done(){opn.step=3;opn.late=false;opn.eta='Selesai';opn.t[3]=hm();toast(`Paket ${opn.id} ditandai terkirim.`);closeSh();go(page)}
+
+/* ---------- CUSTOMER ---------- */
+const fld=(i,l,h)=>`<div class="f"><label>${l}</label>${h}<p class="er" id="${i}-e"></p></div>`;
+V.order=()=>`<div class="g2"><div class="card" oninput="calc()" onchange="calc()"><h3>Detail pengiriman</h3><div id="oa"></div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 14px">${fld('o1','Nama pengirim','<input class="inp" id="o1" placeholder="Nama lengkap">')}${fld('o2','Nama penerima','<input class="inp" id="o2" placeholder="Nama lengkap">')}</div>
+ ${fld('o3','Nomor HP penerima','<input class="inp" id="o3" inputmode="tel" placeholder="08xxxxxxxxxx">')}
+ ${fld('o4','Alamat tujuan','<textarea class="inp" id="o4" placeholder="Jalan, nomor, kecamatan"></textarea>')}
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 14px">${fld('o5','Kota tujuan',`<select class="inp" id="o5">${Object.keys(Z).map(k=>`<option>${k}</option>`).join('')}</select>`)}${fld('o6','Berat (kg)','<input class="inp" id="o6" type="number" min="0.1" step="0.1" placeholder="1.5">')}</div>
+ <div class="f"><label>Layanan</label><div class="seg">${Object.entries(R).map(([k,v],i)=>`<label><input type="radio" name="sv" value="${k}" ${i?'':'checked'}><span><b>${k}</b>${v[2]}</span></label>`).join('')}</div></div></div>
+ <div class="card sum"><h3>Ringkasan biaya</h3><div id="co"></div><button class="btn g w" style="margin-top:18px" onclick="order()">Konfirmasi pengiriman</button></div></div>`;
+function calc(){
+ const w=parseFloat($('#o6').value),sv=$('input[name=sv]:checked').value,c=$('#o5').value,[r,d,l]=R[sv];
+ if(!(w>0))return $('#co').innerHTML='<p>Isi berat paket untuk melihat ongkos kirim dan estimasi tiba.</p>';
+ const p=Math.round(r*w+Z[c]),dt=d===0?'Hari ini':new Date(Date.now()+d*864e5).toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});
+ $('#co').innerHTML=`<div class="big">${rp(p)}</div><p>${sv} · ${w} kg · ke ${c}</p><p style="margin-top:10px">Estimasi tiba mulai <b>${dt}</b> (${l})</p>`}
+function order(){
+ const g=i=>$('#'+i).value.trim(),E={},w=parseFloat(g('o6')),sv=$('input[name=sv]:checked').value,c=g('o5');
+ if(!g('o1'))E.o1='Nama pengirim wajib diisi.';if(!g('o2'))E.o2='Nama penerima wajib diisi.';
+ if(!g('o3'))E.o3='Nomor HP wajib diisi.';else if(!/^08\d{8,11}$/.test(g('o3').replace(/[\s-]/g,'')))E.o3='Format HP tidak valid. Contoh: 081234567890';
+ if(g('o4').length<10)E.o4=g('o4')?'Alamat terlalu singkat, lengkapi nama jalan dan kecamatan.':'Alamat tujuan wajib diisi.';
+ if(!(w>0))E.o6='Berat harus lebih dari 0 kg.';
+ if(sv==='Same Day'&&c!=='Malang')E.o5='Same Day hanya tersedia untuk tujuan Malang.';
+ ['o1','o2','o3','o4','o5','o6'].forEach(k=>{$('#'+k).classList.toggle('bad',k in E);$('#'+k+'-e').textContent=E[k]||''});
+ if(Object.keys(E).length){$('#oa').innerHTML='<div class="al warn">Pengiriman belum bisa dikonfirmasi. Periksa kolom yang ditandai merah.</div>';return}
+ const id='NK'+Date.now().toString().slice(-7);
+ S.unshift({id,to:g('o2'),addr:g('o4'),ph:g('o3'),note:'Pesanan baru.',svc:sv,w,step:0,late:false,c:'Belum ada kurir',eta:R[sv][2],t:[hm()],own:me.email});
+ cur=id;toast(`Pengiriman ${id} dikonfirmasi.`);go('track')}
+const WH=['Menunggu penjemputan oleh kurir','Di gudang sortir FilkomGo','Dalam perjalanan menuju alamat tujuan','Sudah diterima di alamat tujuan'];
+function mapSvg(s){
+ const f=[.04,.3,.62,1][s.step],bl=[[10,10,70,40],[90,12,50,30],[160,10,80,34],[260,14,90,40],[14,70,40,50],[290,130,90,40],[100,140,70,36],[190,150,70,30]];
+ return `<svg viewBox="0 0 400 190" width="100%" style="display:block;background:#f6e9ed">${bl.map(b=>`<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" rx="6" fill="#ecd8df"/>`).join('')}<path d="M0 120C80 100 160 170 260 150S380 160 400 140" fill="none" stroke="#f0d4dc" stroke-width="14"/>
+ <path id="rp" d="M34 150C90 150 80 70 150 70S230 130 290 100S350 40 368 38" fill="none" stroke="#6b1230" stroke-width="3.5" stroke-dasharray="2 7" stroke-linecap="round"/>
+ <circle cx="34" cy="150" r="6" fill="#fff" stroke="#6b1230" stroke-width="3"/><text x="44" y="168" font-size="10" fill="#76686f">Gudang FilkomGo</text>
+ <circle cx="368" cy="38" r="7" fill="#a81d47"/><text x="300" y="24" font-size="10" fill="#76686f">Alamat tujuan</text>
+ <g id="mk" data-f="${f}"><circle r="16" fill="rgba(107,18,48,.2)"><animate attributeName="r" values="12;20;12" dur="2s" repeatCount="indefinite"/></circle><circle r="9" fill="#6b1230" stroke="#fff" stroke-width="3"/></g></svg>`}
+function animMk(){const m=$('#mk');if(!m)return;const p=$('#rp'),L=p.getTotalLength(),f=+m.dataset.f,t0=performance.now();
+ const fr=t=>{const k=Math.min(1,(t-t0)/1300),e=1-Math.pow(1-k,3),pt=p.getPointAtLength(L*f*e);m.setAttribute('transform',`translate(${pt.x} ${pt.y})`);if(k<1)requestAnimationFrame(fr)};requestAnimationFrame(fr)}
+V.track=()=>{
+ const own=S.filter(x=>x.own===me.email);cur=cur||(own[0]&&own[0].id)||'';
+ const s=S.find(x=>x.id===cur),
+ box=s?`<div class="g2"><div><div class="map">${mapSvg(s)}<div style="padding:14px 18px"><b>${WH[s.step]}</b><small style="display:block;color:var(--mut)">Posisi diperkirakan dari pembaruan terakhir kurir · <a target="_blank" rel="noopener" style="color:var(--m2)" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.addr)}">Lihat tujuan di Google Maps</a></small></div></div>
+ ${s.step>0&&s.step<3?`<div class="cr"><i>${esc(s.c)[0]}</i><div><b>${esc(s.c)}</b><small>Kurir FilkomGo · ${phOf(s.c)}</small></div>${phOf(s.c)!=='—'?`<a class="btn sm" href="tel:${phOf(s.c).replace(/-/g,'')}">Hubungi</a>`:''}</div>`:''}</div>
+ <div class="card"><div class="hd"><div><small style="color:var(--mut)">Nomor resi</small><h3 style="font-size:22px">${s.id}</h3></div>${bdg(s)}</div>
+ <ul class="tl">${STEPS.map((n,i)=>`<li class="${i<s.step||s.step===3?'d':i===s.step?'c':''}"><i></i><div><b>${n}</b><small>${i<=s.step?(s.t[i]||'—'):'Menunggu'}</small></div></li>`).join('')}</ul>
+ <dl style="margin-top:20px"><dt>Penerima</dt><dd>${esc(s.to)}</dd><dt>Tujuan</dt><dd>${esc(s.addr)}</dd><dt>Layanan</dt><dd>${s.svc} · ${s.w} kg</dd><dt>Estimasi</dt><dd>${s.eta}</dd></dl></div></div>`
+ :`<div class="card" style="text-align:center;color:var(--mut)">Belum ada paket. Kirim paket atau masukkan nomor resi.</div>`;
+ return `<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap"><input class="inp" id="q" style="flex:1;min-width:200px" value="${cur}" placeholder="Masukkan nomor resi" onkeydown="if(event.key==='Enter')findT()"><button class="btn" onclick="findT()">Lacak</button></div><p class="er" id="q-e"></p></div>${box}`};
+function findT(){const v=$('#q').value.trim().toUpperCase();
+ if(!v){$('#q').classList.add('bad');return $('#q-e').textContent='Nomor resi wajib diisi.'}
+ if(!S.find(x=>x.id===v)){$('#q').classList.add('bad');return $('#q-e').textContent='Resi tidak ditemukan. Periksa kembali nomor resi Anda.'}
+ cur=v;go('track')}
+rl();
+</script>
+</body>
+</html>
